@@ -8,6 +8,7 @@ import { orderRef } from "@/lib/orderRef";
 import { isActiveStatus } from "./order-status";
 
 export const ORDERS_PAGE_SIZE = 10;
+const POLL_MS = 8000;
 
 export function useOrders(filters = {}, page = 0) {
   const { isAuthenticated } = useAuth();

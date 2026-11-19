@@ -6,6 +6,12 @@ import {
   getAllApplications,
 } from "../api/dashboard";
 import { useAuth } from "../context/AuthContext";
+import RiderPanel from "./RiderPanel";
+
+const ENTITY_TABS = [
+  { key: "restaurants", label: "Restaurants" },
+  { key: "riders", label: "Riders" },
+];
 
 const RESTAURANT_STATUS = [
   "UNDER_REVIEW",
@@ -53,6 +59,7 @@ const Dashboard = () => {
   const { account, signOut } = useAuth();
   const navigate = useNavigate();
 
+  const [entity, setEntity] = useState(ENTITY_TABS[0].key);
   const [applications, setApplications] = useState([]);
   const [selectedStatus, setSelectedStatus] = useState(RESTAURANT_STATUS[0]);
   const [loading, setLoading] = useState(true);
@@ -139,7 +146,7 @@ const Dashboard = () => {
     }
   };
 
-  if (loading) {
+  if (entity === "restaurants" && loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#FFFACD] font-serif text-[#7C0B03] text-lg gap-3">
         <span className="w-4 h-4 border-2 border-[#7C0B03] border-t-transparent rounded-full animate-spin" />
@@ -156,7 +163,7 @@ const Dashboard = () => {
       <div className="flex items-end justify-between flex-wrap gap-5 mb-7 border-b-[3px] border-[#B81104] pb-5">
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-[#B81104] mb-1.5">
-            Restaurant Onboarding
+            {entity === "riders" ? "Rider Verification" : "Restaurant Onboarding"}
           </p>
           <h1 className="font-serif font-bold text-3xl md:text-4xl text-[#7C0B03] leading-tight">
             Welcome, {account?.name || "Admin"}
@@ -169,12 +176,14 @@ const Dashboard = () => {
           >
             Profile
           </button>
-          <button
-            onClick={fetchApplications}
-            className="bg-[#2A1810] text-[#FFFDF6] rounded-full px-6 py-3 font-semibold text-sm hover:bg-[#B81104] hover:-translate-y-0.5 active:translate-y-0 transition-all"
-          >
-            ⟳ Refresh
-          </button>
+          {entity === "restaurants" && (
+            <button
+              onClick={fetchApplications}
+              className="bg-[#2A1810] text-[#FFFDF6] rounded-full px-6 py-3 font-semibold text-sm hover:bg-[#B81104] hover:-translate-y-0.5 active:translate-y-0 transition-all"
+            >
+              ⟳ Refresh
+            </button>
+          )}
           <button
             onClick={signOut}
             className="bg-transparent text-[#7C0B03] border-2 border-[#B81104] rounded-full px-6 py-3 font-semibold text-sm hover:bg-[#B81104]/10 transition-all"
@@ -184,35 +193,56 @@ const Dashboard = () => {
         </div>
       </div>
 
-      {/* Status tabs */}
-      <div className="flex flex-wrap gap-2 mb-2">
-        {RESTAURANT_STATUS.map((status) => (
+      {/* Entity tabs — which queue the admin is working */}
+      <div className="flex flex-wrap gap-2.5 mb-6">
+        {ENTITY_TABS.map((tab) => (
           <button
-            key={status}
-            onClick={() => setSelectedStatus(status)}
-            className={`text-[13px] font-semibold border-2 border-[#B81104] rounded-full px-4.5 py-2 transition-all ${
-              status === selectedStatus
-                ? "bg-[#B81104] text-[#FFFACD] shadow-[0_3px_0_#7C0B03]"
-                : "bg-transparent text-[#7C0B03] hover:bg-[#B81104]/10"
+            key={tab.key}
+            onClick={() => setEntity(tab.key)}
+            className={`font-serif font-bold text-sm px-5 py-2.5 rounded-full border-2 transition-all ${
+              entity === tab.key
+                ? "bg-[#2A1810] text-[#FFFDF6] border-[#2A1810]"
+                : "bg-transparent text-[#2A1810] border-[#2A1810]/25 hover:border-[#2A1810]/60"
             }`}
           >
-            {STATUS_LABEL[status]}
+            {tab.label}
           </button>
         ))}
       </div>
 
-      <p className="text-sm text-[#7C0B03]/75 mt-3 mb-6">
-        {filtered.length} application{filtered.length === 1 ? "" : "s"} · {STATUS_LABEL[selectedStatus]}
-      </p>
+      {entity === "riders" ? (
+        <RiderPanel />
+      ) : (
+        <>
+          {/* Status tabs */}
+          <div className="flex flex-wrap gap-2 mb-2">
+            {RESTAURANT_STATUS.map((status) => (
+              <button
+                key={status}
+                onClick={() => setSelectedStatus(status)}
+                className={`text-[13px] font-semibold border-2 border-[#B81104] rounded-full px-4.5 py-2 transition-all ${
+                  status === selectedStatus
+                    ? "bg-[#B81104] text-[#FFFACD] shadow-[0_3px_0_#7C0B03]"
+                    : "bg-transparent text-[#7C0B03] hover:bg-[#B81104]/10"
+                }`}
+              >
+                {STATUS_LABEL[status]}
+              </button>
+            ))}
+          </div>
 
-      {error && (
-        <div className="bg-[#FFFDF6] border-l-4 border-[#B81104] text-[#7C0B03] font-semibold text-sm px-4 py-3 rounded-lg mb-5">
-          {error}
-        </div>
-      )}
+          <p className="text-sm text-[#7C0B03]/75 mt-3 mb-6">
+            {filtered.length} application{filtered.length === 1 ? "" : "s"} · {STATUS_LABEL[selectedStatus]}
+          </p>
 
-      {/* Applications */}
-      {filtered.length === 0 ? (
+          {error && (
+            <div className="bg-[#FFFDF6] border-l-4 border-[#B81104] text-[#7C0B03] font-semibold text-sm px-4 py-3 rounded-lg mb-5">
+              {error}
+            </div>
+          )}
+
+          {/* Applications */}
+          {filtered.length === 0 ? (
         <div className="bg-[#FFFDF6] border-2 border-dashed border-[#B81104]/25 rounded-2xl text-center text-[#7C0B03] px-5 py-16">
           <span className="block font-serif text-2xl mb-2">Nothing here yet</span>
           <span className="block text-sm opacity-70">
@@ -361,6 +391,8 @@ const Dashboard = () => {
             </div>
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );
