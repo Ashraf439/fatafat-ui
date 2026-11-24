@@ -3,11 +3,19 @@ import { MapAddressPicker } from "@/components/MapAddressPicker";
 
 /**
  * The address inputs shared by registration and the address dialog. `form` comes from useForm.
- * The map picker auto-fills street / city / state / pincode from the selected location;
- * landmark and flat/floor are left for the user since geocoders don't know them.
+ * The map picker sets the pin (latitude / longitude: riders navigate to it and the handoff is checked
+ * against it) and auto-fills street / city / state / pincode; landmark and flat/floor stay manual.
  */
 export function AddressFields({ form }) {
-  const fillFromMap = ({ street, city, state, pincode }) => {
+  const { latitude, longitude } = form.values;
+  const hasPin = latitude != null && latitude !== "" && longitude != null && longitude !== "";
+
+  const fillFromMap = ({ street, city, state, pincode, lat, lng }) => {
+    // Always keep the pin (rounded to the column's 7 decimals).
+    if (lat != null && lng != null) {
+      form.setValue("latitude", Number(Number(lat).toFixed(7)));
+      form.setValue("longitude", Number(Number(lng).toFixed(7)));
+    }
     // Only overwrite fields the geocoder actually resolved; landmark & flat stay manual.
     if (street) form.setValue("street", street);
     if (city) form.setValue("city", city);
@@ -17,7 +25,22 @@ export function AddressFields({ form }) {
 
   return (
     <div className="grid gap-4">
-      <MapAddressPicker onAddressSelect={fillFromMap} />
+      <div className="grid gap-1.5">
+        <MapAddressPicker
+          onAddressSelect={fillFromMap}
+          initialCenter={hasPin ? { lat: Number(latitude), lng: Number(longitude) } : undefined}
+          initialZoom={hasPin ? 16 : undefined}
+        />
+        {form.error("latitude") ? (
+          <p className="text-xs font-medium text-destructive">{form.error("latitude")}</p>
+        ) : hasPin ? (
+          <p className="text-xs text-success">Pin set. Drag it to your exact door; your rider is sent here.</p>
+        ) : (
+          <p className="text-xs text-muted-foreground">
+            Search, tap the map or use your current location to drop a pin. Required for delivery.
+          </p>
+        )}
+      </div>
       <FormField label="Street / area" autoComplete="address-line1" placeholder="12-3, Main Road" error={form.error("street")} {...form.field("street")} />
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField label="Landmark" placeholder="Near City Mall" error={form.error("landmark")} {...form.field("landmark")} />

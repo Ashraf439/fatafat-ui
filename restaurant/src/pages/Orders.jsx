@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import { cn } from "@/lib/utils";
-import { Banknote, CreditCard, Loader2, MapPin, Phone, RefreshCw } from "lucide-react";
+import { Banknote, Bike, CreditCard, Loader2, MapPin, Phone, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -46,7 +46,13 @@ const ACTION_LABEL = {
   ACCEPTED: "Accept order",
   PREPARING: "Start preparing",
   OUT_FOR_DELIVERY: "Dispatch order",
-  DELIVERED: "Mark delivered",
+};
+
+// Where the assigned rider is. The rider, not the restaurant, marks the order delivered.
+const RIDER_STAGE = {
+  PENDING: "Rider on the way to you",
+  PICKED_UP: "Picked up by rider",
+  ON_THE_WAY: "Rider heading to customer",
 };
 
 const rupees = (n) => `₹${Number(n).toFixed(2)}`;
@@ -374,6 +380,9 @@ const OrderCard = ({ order, now, busy, onAdvance, onCancel }) => {
         </div>
       )}
 
+      {/* Riders can take an order from the moment it's accepted. */}
+      {["ACCEPTED", "PREPARING", "OUT_FOR_DELIVERY"].includes(order.status) && <RiderStatus rider={order.rider} />}
+
       {(order.nextStatus || order.cancellable) && (
         <div className="mt-2.5 flex gap-2">
           {order.nextStatus && (
@@ -398,6 +407,24 @@ const OrderCard = ({ order, now, busy, onAdvance, onCancel }) => {
     </div>
   );
 };
+
+const RiderStatus = ({ rider }) =>
+  rider ? (
+    <div className="mt-2 rounded-md bg-emerald-50 px-2 py-1.5 text-[11px] text-emerald-900">
+      <p className="flex items-center gap-1 font-semibold">
+        <Bike className="size-3.5 shrink-0" /> {RIDER_STAGE[rider.deliveryStatus] ?? "Rider assigned"}
+      </p>
+      <p className="mt-0.5 text-emerald-800">
+        {rider.name}
+        {rider.vehicleNumber && <> · {rider.vehicleNumber}</>}
+        {rider.phoneNumber && <> · {rider.phoneNumber}</>}
+      </p>
+    </div>
+  ) : (
+    <p className="mt-2 flex items-center gap-1.5 rounded-md bg-amber-50 px-2 py-1.5 text-[11px] font-semibold text-amber-800">
+      <Loader2 className="size-3.5 shrink-0 animate-spin" /> Waiting for a rider to accept…
+    </p>
+  );
 
 const HistoryList = ({ orders }) =>
   orders.length === 0 ? (

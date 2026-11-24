@@ -27,7 +27,7 @@ export default function RegisterPage() {
   const [sent, setSent] = useState(false);
 
   const form = useForm(
-    { name: "", email: "", phoneNumber: "", password: "", street: "", landmark: "", floorOrApartment: "", city: "", state: "", pincode: "" },
+    { name: "", email: "", phoneNumber: "", password: "", street: "", landmark: "", floorOrApartment: "", city: "", state: "", pincode: "", latitude: null, longitude: null },
     RULES,
   );
 
@@ -48,6 +48,8 @@ export default function RegisterPage() {
           city: v.city.trim(),
           state: v.state.trim(),
           pincode: v.pincode.trim(),
+          latitude: v.latitude,
+          longitude: v.longitude,
         },
       });
       setSent(true);

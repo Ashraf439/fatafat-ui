@@ -13,6 +13,7 @@ import { EmptyState, ErrorState } from "@/components/States";
 import { FoodTypeMark } from "@/components/FoodTypeMark";
 import { AddressFormDialog } from "@/features/addresses/AddressFormDialog";
 import { AddressSummary } from "@/features/addresses/AddressSummary";
+import { hasPin } from "@/features/addresses/address-rules";
 import { useAddresses } from "@/features/addresses/queries";
 import { useCart } from "@/features/cart/useCart";
 import { usePlaceOrder, useQuote } from "@/features/checkout/queries";
@@ -81,7 +82,9 @@ export default function CheckoutPage() {
   const selectedAddress = addressList.find((a) => a.id === chosenAddressId) ?? defaultAddress;
   const q = quote.data;
   const quoteBlocked = quote.isError;
-  const canPlace = Boolean(selectedAddress && q && !quoteBlocked && !placeOrder.isPending);
+  // The backend refuses addresses without a map pin (riders navigate to it), so block that here too.
+  const selectedHasPin = hasPin(selectedAddress);
+  const canPlace = Boolean(selectedAddress && selectedHasPin && q && !quoteBlocked && !placeOrder.isPending);
   const ctaVerb = payment === "ONLINE" ? "Pay" : "Place order";
   const ctaLabel = q ? `${ctaVerb} · ${formatPrice(q.totalAmount)}` : ctaVerb;
 
@@ -156,7 +159,7 @@ export default function CheckoutPage() {
                     )}
                   >
                     <RadioGroupItem value={String(a.id)} id={`address-${a.id}`} className="mt-1" />
-                    <AddressSummary address={a} />
+                    <AddressSummary address={a} warnMissingPin />
                   </Label>
                 ))}
               </RadioGroup>
@@ -263,6 +266,11 @@ export default function CheckoutPage() {
           {!selectedAddress && !addresses.isPending && (
             <p className="mt-2 hidden text-center text-xs text-muted-foreground lg:block">Add a delivery address to continue.</p>
           )}
+          {selectedAddress && !selectedHasPin && (
+            <p className="mt-2 hidden text-center text-xs text-warning lg:block">
+              This address has no map pin. <Link to="/account/addresses" className="font-semibold underline">Edit it</Link> to continue.
+            </p>
+          )}
         </Card>
       </div>
 
@@ -272,6 +280,11 @@ export default function CheckoutPage() {
         <div className="mx-auto max-w-2xl space-y-1.5">
           {!selectedAddress && !addresses.isPending && (
             <p className="text-center text-xs text-muted-foreground">Add a delivery address to continue.</p>
+          )}
+          {selectedAddress && !selectedHasPin && (
+            <p className="text-center text-xs text-warning">
+              This address has no map pin. <Link to="/account/addresses" className="font-semibold underline">Edit it</Link> to continue.
+            </p>
           )}
           <Button size="lg" className="w-full" onClick={handlePlace} disabled={!canPlace}>
             {placeOrder.isPending && <Loader2 className="animate-spin" />}

@@ -6,7 +6,7 @@ import {
   getAllApplications,
 } from "../api/dashboard";
 import { useAuth } from "../context/AuthContext";
-import RiderPanel from "./RiderPanel";
+import RiderPanel from "./RiderPanel "
 
 const ENTITY_TABS = [
   { key: "restaurants", label: "Restaurants" },

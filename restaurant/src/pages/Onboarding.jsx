@@ -56,6 +56,9 @@ const initialForm = {
   city: "",
   state: "",
   pincode: "",
+  // Map pin; riders are matched by distance from it, so the backend requires it.
+  latitude: null,
+  longitude: null,
   timingsByDay: defaultTimingsByDay,
   fssaiLicense: "",
   gstin: "",
@@ -405,9 +408,13 @@ const ApplicationForm = () => {
             <div className="mb-4 space-y-1.5">
               <Label>Locate on map</Label>
               <MapAddressPicker
-                onAddressSelect={({ street, city, state, pincode }) =>
-                  // Only overwrite fields the geocoder actually resolved.
+                initialCenter={form.latitude != null ? { lat: form.latitude, lng: form.longitude } : undefined}
+                initialZoom={form.latitude != null ? 16 : undefined}
+                onAddressSelect={({ street, city, state, pincode, lat, lng }) =>
+                  // Always keep the pin; only overwrite text fields the geocoder actually resolved.
                   updateForm({
+                    latitude: Number(lat.toFixed(7)),
+                    longitude: Number(lng.toFixed(7)),
                     ...(street ? { addressLine: street } : {}),
                     ...(city ? { city } : {}),
                     ...(state ? { state } : {}),
@@ -415,6 +422,17 @@ const ApplicationForm = () => {
                   })
                 }
               />
+              {form.latitude != null ? (
+                <p className="text-xs text-emerald-700">
+                  Pin set at {Number(form.latitude).toFixed(5)}, {Number(form.longitude).toFixed(5)}. Drag it to
+                  your exact entrance; delivery partners are sent here.
+                </p>
+              ) : (
+                <p className="text-xs text-amber-700">
+                  Search, tap the map or use your current location to drop a pin. It's required so delivery
+                  partners can find you.
+                </p>
+              )}
             </div>
 
             <Input
@@ -448,6 +466,8 @@ const ApplicationForm = () => {
               onClick={next}
               disabled={
                 !form.restaurantName ||
+                form.latitude == null ||
+                form.longitude == null ||
                 !form.addressLine ||
                 !form.city ||
                 !form.state ||

@@ -31,6 +31,8 @@ function AddressForm({ address, isFirst, onDone }) {
       city: address?.city ?? "",
       state: address?.state ?? "",
       pincode: address?.pincode ?? "",
+      latitude: address?.latitude ?? null,
+      longitude: address?.longitude ?? null,
       addressType: address?.addressType ?? "HOME",
       makeDefault: address?.isDefault ?? isFirst,
     },
@@ -48,6 +50,8 @@ function AddressForm({ address, isFirst, onDone }) {
       city: v.city.trim(),
       state: v.state.trim(),
       pincode: v.pincode.trim(),
+      latitude: v.latitude,
+      longitude: v.longitude,
       addressType: v.addressType,
       makeDefault: v.makeDefault,
     };

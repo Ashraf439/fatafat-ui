@@ -1,12 +1,13 @@
 # Fatafat UI
 
-Web frontends for **Fatafat**, a multi-role food-delivery platform. This repo holds three independent React apps that talk to the [Fatafat](https://github.com/Ashraf439/Fatafat) Spring Boot backend.
+Web frontends for **Fatafat**, a multi-role food-delivery platform. This repo holds four independent React apps that talk to the [Fatafat](https://github.com/Ashraf439/Fatafat) Spring Boot backend.
 
 | App | Folder | For | Dev port |
 | --- | --- | --- | --- |
 | Customer | [`customer/`](./customer) | Browse restaurants, cart, checkout, orders, addresses | 5174 |
 | Restaurant | [`restaurant/`](./restaurant) | Sign up, onboarding and payment, menu upload, staff, orders | 5173 |
 | Admin | [`admin/`](./admin) | Review, approve and reject restaurant applications | 5175 |
+| Rider (PWA) | [`rider/`](./rider) | Delivery partners: sign up, go online, pick up and deliver orders | 5176 |
 
 ## Tech stack
 
@@ -23,7 +24,7 @@ Web frontends for **Fatafat**, a multi-role food-delivery platform. This repo ho
 
 ## Quick start
 
-Each app is installed and run on its own. The backend only allows requests from the origins in `cors.allowed-origins` (ports **5173**, **5174** and **5175**), and each app pins its own port.
+Each app is installed and run on its own. The backend only allows requests from the origins in `cors.allowed-origins` (ports **5173** to **5176**), and each app pins its own port.
 
 ```bash
 # Customer app, http://localhost:5174
@@ -54,9 +55,11 @@ Scripts available in every app: `npm run dev`, `npm run build`, `npm run lint`, 
 | --- | --- | --- |
 | customer | `VITE_API_BASE_URL` | Backend base URL (defaults to `http://localhost:8080`) |
 | admin | `VITE_API_BASE_URL` | Backend base URL (defaults to `http://localhost:8080`) |
+| restaurant | `VITE_API_BASE_URL` | Backend base URL (defaults to `http://localhost:8080`) |
 | restaurant | `VITE_RAZORPAY_KEY_ID` | Razorpay **key id** for the onboarding-fee checkout. Use a test key locally. Never put the secret here. |
+| rider | `VITE_API_BASE_URL` | Backend base URL (defaults to `http://localhost:8080`); the WebSocket URL is derived from it |
 
-The restaurant app currently hardcodes the API URL (`http://localhost:8080`) in `src/api/client.js`. Change it there until it is moved to an environment variable.
+`VITE_*` values are baked in at build time, so set them before `npm run build` for production. Each app is a single-page app: the host must serve `index.html` for unknown paths.
 
 ## How authentication works
 

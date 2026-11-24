@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { approveRider, rejectRider, getAllRiders } from "../api/riders";
+import { approveRider, rejectRider, getAllRiders } from "../api/rider";
 
 const RIDER_STATUS = ["PENDING_REVIEW", "APPROVED", "REJECTED"];
 

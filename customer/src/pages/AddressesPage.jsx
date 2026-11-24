@@ -83,7 +83,7 @@ export default function AddressesPage() {
             <li key={a.id}>
               <Card className="flex flex-col gap-4 p-5 sm:flex-row sm:items-start sm:justify-between">
                 <div className="space-y-2">
-                  <AddressSummary address={a} />
+                  <AddressSummary address={a} warnMissingPin />
                   {a.isDefault && (
                     <Badge variant="success">
                       <Star /> Default
