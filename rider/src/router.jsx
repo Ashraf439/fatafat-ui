@@ -4,12 +4,12 @@ import { ShiftProvider, useShift } from "@/features/shift/ShiftProvider";
 import { AppShell } from "@/components/AppShell";
 import { Splash } from "@/components/Splash";
 import { LoginPage } from "@/pages/LoginPage";
-import { RegisterPage } from "@/pages/RegisterPage";
 import { HomePage } from "@/pages/HomePage";
-import { DeliveryPage } from "@/pages/DeliveryPage";
-import { ProfilePage } from "@/pages/ProfilePage";
 import { VerificationPage } from "@/pages/VerificationPage";
 import { RouteError } from "@/pages/RouteError";
+
+// Screens off the first-load path (sign-up, delivery with its map, profile) load on demand.
+const page = (load, name) => () => load().then((m) => ({ Component: m[name] }));
 
 function RequireRider() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -47,7 +47,7 @@ export const router = createBrowserRouter([
         element: <GuestOnly />,
         children: [
           { path: "/login", element: <LoginPage /> },
-          { path: "/register", element: <RegisterPage /> },
+          { path: "/register", lazy: page(() => import("@/pages/RegisterPage"), "RegisterPage") },
         ],
       },
       {
@@ -57,8 +57,9 @@ export const router = createBrowserRouter([
             element: <RequireApproved />,
             children: [
               { path: "/", element: <HomePage /> },
-              { path: "/delivery", element: <DeliveryPage /> },
-              { path: "/profile", element: <ProfilePage /> },
+              { path: "/delivery", lazy: page(() => import("@/pages/DeliveryPage"), "DeliveryPage") },
+              { path: "/profile", lazy: page(() => import("@/pages/ProfilePage"), "ProfilePage") },
+              { path: "/history", lazy: page(() => import("@/pages/HistoryPage"), "HistoryPage") },
             ],
           },
         ],

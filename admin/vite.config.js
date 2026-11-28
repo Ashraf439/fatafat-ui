@@ -10,6 +10,18 @@ export default defineConfig({
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss()
   ],
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          // Framework code changes rarely: its own chunk stays cached across app deploys.
+          groups: [
+            { name: 'react-vendor', test: /node_modules[\/](react|react-dom|react-router|react-router-dom|scheduler)[\/]/ },
+          ],
+        },
+      },
+    },
+  },
   server: { port: 5175, strictPort: true },
   preview: { port: 5175, strictPort: true },
 })

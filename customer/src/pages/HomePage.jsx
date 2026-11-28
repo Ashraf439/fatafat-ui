@@ -279,8 +279,9 @@ export default function HomePage() {
           <>
             {!searchActive && <h2 className="text-lg font-bold">All restaurants</h2>}
             <div className={cn("grid gap-5 sm:grid-cols-2 lg:grid-cols-3", list.isPlaceholderData && "opacity-60 transition-opacity")}>
-              {restaurants.map((r) => (
-                <RestaurantCard key={r.id} restaurant={r} />
+              {restaurants.map((r, i) => (
+                // With a search active this grid is the top of the page: load the first row's images right away.
+                <RestaurantCard key={r.id} restaurant={r} priority={searchActive && i < 3} />
               ))}
             </div>
             {/* Invisible sentinel — scrolling it into view triggers the next page automatically. */}

@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from "react-router-dom";
-import { Bike, House, UserRound } from "lucide-react";
+import { Bike, History, House, UserRound } from "lucide-react";
 import { useShift } from "@/features/shift/ShiftProvider";
 import { cn } from "@/lib/utils";
 import { InstallBanner } from "@/components/InstallBanner";
@@ -37,10 +37,11 @@ export function AppShell() {
         className="pb-safe fixed inset-x-0 bottom-0 z-20 mx-auto max-w-md border-t bg-card/95 backdrop-blur"
         aria-label="Main"
       >
-        <div className="flex h-[var(--nav-h)]">
+        <div className="flex h-(--nav-h)">
           <Tab to="/" icon={House} label="Home" />
           <Tab to="/delivery" icon={Bike} label="Delivery" dot={Boolean(active)} />
           <Tab to="/profile" icon={UserRound} label="Profile" />
+          <Tab to="/history" icon={History} label="History" />
         </div>
       </nav>
     </div>

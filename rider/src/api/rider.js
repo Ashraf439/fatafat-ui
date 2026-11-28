@@ -6,6 +6,7 @@ export const queryKeys = {
   active: ["rider", "active"],
   openOrders: ["rider", "open-orders"],
   cities: ["rider", "cities"],
+  history: (status) => ["rider", "history", status],
   route: (orderId, status) => ["rider", "route", orderId, status],
 };
 
@@ -54,5 +55,8 @@ export const riderApi = {
       currentLng: position?.longitude ?? null,
       otp: otp || null,
       codCollected: codCollected ?? null,
+    }),
+    history: ({ status = "ALL", page = 0, size = 20 } = {}) =>
+      http.get("/api/rider/deliveries/history", { params: { status, page, size } 
     }),
 };

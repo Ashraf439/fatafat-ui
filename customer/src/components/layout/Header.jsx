@@ -74,9 +74,7 @@ export function Logo() {
       to="/"
       className="flex items-center gap-2 font-extrabold tracking-tight"
     >
-      <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-lg text-primary-foreground shadow-sm">
-        F
-      </span>
+      <img src="/favicon.svg" alt="" width="40" height="40" className="size-10 shrink-0" />
       <span className="text-xl">
         Fata<span className="text-primary">fat</span>
       </span>

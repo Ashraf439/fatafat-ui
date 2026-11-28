@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+/* Fatafat landing: the thali's own colours carry the page. */
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --font-script: "Caveat Brush", "Segoe Print", cursive;
+  --color-chilli: #cd0000;
+  --color-chilli-deep: #a80000;
+  --color-tamarind: #4a0d08;
+  --color-cream: #f6f3ec;
+  --color-turmeric: #f2b631;
+  --color-leaf: #2f7a3e;
+  --color-ink: #1c1917;
+  --color-steel: #e7e3dc;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-turmeric);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* ---- the one orchestrated moment: dishes land on the thali, then steam rises ---- */
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(-46px) scale(1.12);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  30% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-26px);
+  }
+}
+@keyframes plate-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.thali-plate {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: plate-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.thali-dish {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: land 620ms cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+  animation-delay: calc(450ms + var(--i, 0) * 130ms);
+}
+/* point at a dish and it lifts off the plate. scale/translate compose with the
+   landing animation's transform, so the two don't fight. */
+.thali-dish {
+  cursor: inherit;
+  transition:
+    scale 260ms cubic-bezier(0.3, 1.6, 0.5, 1),
+    translate 260ms cubic-bezier(0.3, 1.6, 0.5, 1),
+    filter 260ms ease-out;
+}
+.thali-dish:hover {
+  scale: 1.14;
+  translate: 0 -10px;
+  filter: drop-shadow(0 14px 10px rgba(58, 5, 0, 0.35));
+}
+.thali-steam {
+  animation: steam 2.6s ease-out infinite;
+  animation-delay: calc(1.6s + var(--i, 0) * 0.5s);
+  opacity: 0;
+}
+
+/* ---- the dish ribbon: a slow strip of food names under the hero ---- */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee-track.reverse {
+  animation-direction: reverse;
+  animation-duration: 46s;
+}
+
+/* scalloped edge between sections: half-circles in currentColor.
+   .scallop hangs down from the top edge, .scallop-up rises from the bottom edge. */
+.scallop {
+  height: 16px;
+  background: radial-gradient(circle at 16px 0, currentColor 15.5px, transparent 16px) 0 0 / 32px 16px repeat-x;
+}
+.scallop-up {
+  height: 16px;
+  background: radial-gradient(circle at 16px 16px, currentColor 15.5px, transparent 16px) 0 0 / 32px 16px repeat-x;
+}
+
+/* polaroid cards straighten when you point at them */
+.polaroid {
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 260ms;
+}
+.polaroid:hover,
+.polaroid:focus-visible {
+  transform: rotate(0deg) translateY(-6px);
+}
+
+/* ---- clicking the food: fork-and-spoon cursor, then a burst (see FoodClicks.jsx) ---- */
+[data-food] {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M7 3v7a4 4 0 0 0 8 0V3M11 3v8M11 14v16M24 16v14' stroke='%23f6f3ec' stroke-width='5.5'/%3E%3Cpath d='M7 3v7a4 4 0 0 0 8 0V3M11 3v8M11 14v16M24 16v14' stroke='%234a0d08' stroke-width='2.6'/%3E%3C/g%3E%3Cellipse cx='24' cy='9' rx='5' ry='7' fill='%23ff4b00' stroke='%23f6f3ec' stroke-width='2'/%3E%3C/svg%3E")
+      11 3,
+    pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.food-crumb,
+.food-ring,
+.food-pop {
+  position: absolute;
+  will-change: transform, opacity;
+}
+.food-crumb svg {
+  display: block;
+}
+.food-ring {
+  width: 90px;
+  height: 90px;
+  border: 3px solid var(--color-turmeric);
+  border-radius: 50%;
+}
+.food-pop {
+  white-space: nowrap;
+  font-family: var(--font-script);
+  font-size: 30px;
+  line-height: 1;
+  color: var(--color-cream);
+  background: var(--color-tamarind);
+  padding: 4px 12px 6px;
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--color-turmeric);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .polaroid {
+    transition: none;
+  }
+  .thali-plate,
+  .thali-dish {
+    animation: none;
+  }
+  .thali-steam {
+    animation: none;
+    opacity: 0.6;
+  }
+}

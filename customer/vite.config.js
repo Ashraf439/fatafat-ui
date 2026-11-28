@@ -11,6 +11,21 @@ export default defineConfig({
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss(),
   ],
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          // Libraries change far less often than app code: separate chunks stay cached across deploys.
+          groups: [
+            { name: 'react-vendor', test: /node_modules[\/](react|react-dom|react-router|react-router-dom|scheduler)[\/]/ },
+            { name: 'radix', test: /node_modules[\/]@radix-ui[\/]/ },
+            { name: 'query', test: /node_modules[\/]@tanstack[\/]/ },
+            { name: 'map', test: /node_modules[\/](leaflet|react-leaflet|@react-leaflet)[\/]/ },
+          ],
+        },
+      },
+    },
+  },
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

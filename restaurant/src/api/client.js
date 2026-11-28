@@ -1,7 +1,7 @@
 import { getSelectedRestaurantId } from "../lib/restaurantSelection";
 
 // Set VITE_API_BASE_URL at build time for production; local dev falls back to the API on :8080.
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8080").replace(/\/+$/, "");
+const BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8080").replace(/\/+$/, "");
 
 export async function apiFetch(url, { method = "GET", body } = {}) {
   const isFormData = body instanceof FormData;

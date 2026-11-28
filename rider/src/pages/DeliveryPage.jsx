@@ -83,6 +83,7 @@ function ActiveDelivery({ delivery, onCompleted }) {
         setCompleteOpen(false);
         queryClient.setQueryData(queryKeys.active, null);
         queryClient.invalidateQueries({ queryKey: queryKeys.profile });
+        queryClient.invalidateQueries({ queryKey: ["rider", "history"] });
         onCompleted(updated);
         return;
       }

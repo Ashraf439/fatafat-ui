@@ -22,7 +22,7 @@ The backend must list `http://localhost:5176` in `cors.allowed-origins` (used fo
 ## PWA
 
 - `public/manifest.webmanifest`, icons in `public/`.
-- `public/sw.js` is registered in **production builds only** (`npm run build && npm run preview`). It caches the app shell so the app opens on a bad connection; API calls, the WebSocket and map tiles always go to the network.
+- The service worker is generated at build time from `src/pwa/sw.template.js` (see the plugin in `vite.config.js`) and registered in **production builds only** (`npm run build && npm run preview`). It precaches every built file, including screens that load on demand like the delivery map, so the app opens offline after the first visit. Its cache name changes with each build, which is what triggers the "new version" prompt. API calls, the WebSocket and map tiles always go to the network.
 - When a new build is deployed, riders get a "Reload" toast.
 - Install: Chrome/Android shows an Install button in the app; iOS shows "Share → Add to Home Screen" instructions.
 

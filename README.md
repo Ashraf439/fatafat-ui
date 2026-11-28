@@ -1,9 +1,10 @@
 # Fatafat UI
 
-Web frontends for **Fatafat**, a multi-role food-delivery platform. This repo holds four independent React apps that talk to the [Fatafat](https://github.com/Ashraf439/Fatafat) Spring Boot backend.
+Web frontends for **Fatafat**, a multi-role food-delivery platform. This repo holds five independent React apps that talk to the [Fatafat](https://github.com/Ashraf439/Fatafat) Spring Boot backend.
 
 | App | Folder | For | Dev port |
 | --- | --- | --- | --- |
+| Landing | [`landing/`](./landing) | Public front page: food search, links to order, restaurant sign-up and rider sign-up | 5177 |
 | Customer | [`customer/`](./customer) | Browse restaurants, cart, checkout, orders, addresses | 5174 |
 | Restaurant | [`restaurant/`](./restaurant) | Sign up, onboarding and payment, menu upload, staff, orders | 5173 |
 | Admin | [`admin/`](./admin) | Review, approve and reject restaurant applications | 5175 |
@@ -24,7 +25,7 @@ Web frontends for **Fatafat**, a multi-role food-delivery platform. This repo ho
 
 ## Quick start
 
-Each app is installed and run on its own. The backend only allows requests from the origins in `cors.allowed-origins` (ports **5173** to **5176**), and each app pins its own port.
+Each app is installed and run on its own. The backend only allows requests from the origins in `cors.allowed-origins` (ports **5173** to **5177**), and each app pins its own port.
 
 ```bash
 # Customer app, http://localhost:5174
@@ -57,6 +58,7 @@ Scripts available in every app: `npm run dev`, `npm run build`, `npm run lint`, 
 | admin | `VITE_API_BASE_URL` | Backend base URL (defaults to `http://localhost:8080`) |
 | restaurant | `VITE_API_BASE_URL` | Backend base URL (defaults to `http://localhost:8080`) |
 | restaurant | `VITE_RAZORPAY_KEY_ID` | Razorpay **key id** for the onboarding-fee checkout. Use a test key locally. Never put the secret here. |
+| landing | `VITE_API_BASE_URL`, `VITE_CUSTOMER_URL`, `VITE_RESTAURANT_URL`, `VITE_RIDER_URL` | API (for the city list) and where the buttons and search lead (default: the local dev ports) |
 | rider | `VITE_API_BASE_URL` | Backend base URL (defaults to `http://localhost:8080`); the WebSocket URL is derived from it |
 
 `VITE_*` values are baked in at build time, so set them before `npm run build` for production. Each app is a single-page app: the host must serve `index.html` for unknown paths.

@@ -1,11 +1,11 @@
 /** Build-time configuration. */
-export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8080").replace(/\/+$/, "");
+export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8080").replace(/\/+$/, "");
 
 /**
  * STOMP endpoint. The backend registers /ws with SockJS, which also serves a plain WebSocket at
  * /ws/websocket, so we connect there directly and skip the SockJS client.
  */
-export const WS_URL = (import.meta.env.VITE_WS_URL ?? `${API_BASE_URL.replace(/^http/, "ws")}/ws/websocket`).replace(
+export const WS_URL = (import.meta.env.VITE_WS_URL || `${API_BASE_URL.replace(/^http/, "ws")}/ws/websocket`).replace(
   /\/+$/,
   "",
 );

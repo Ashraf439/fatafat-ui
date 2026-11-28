@@ -1,15 +1,17 @@
-/* Fatafat Rider service worker.
- * - App shell: navigations are network-first and fall back to the cached index.html, so the app
- *   still opens with a flaky connection.
+/* Fatafat Rider service worker. Generated at build time from this template (see vite.config.js):
+ *   __VERSION__  changes with every build, so browsers notice a new worker and offer the update.
+ *   __PRECACHE__ every built JS/CSS/font file plus the app shell, so the whole app (including screens
+ *                that load on demand, like the delivery map) works after the first visit, even offline.
+ * - Navigations are network-first and fall back to the cached index.html.
  * - Hashed build assets (/assets/*) are cache-first: their names change on every build.
  * - API calls, WebSocket traffic and map tiles are never cached: delivery data must be live.
- * Bump CACHE when the shell list changes; old caches are dropped on activate.
  */
-const CACHE = "rider-shell-v1";
+const CACHE = "rider-__VERSION__";
 const SHELL = ["/", "/index.html", "/manifest.webmanifest", "/favicon.svg", "/icon-192.png", "/icon-512.png"];
+const PRECACHE = [...SHELL, ...__PRECACHE__];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)));
 });
 
 self.addEventListener("activate", (event) => {

@@ -6,14 +6,21 @@ import { FoodTypeMark } from "@/components/FoodTypeMark";
 import { SmartImage } from "@/components/SmartImage";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { usePrefetchRestaurant } from "./queries";
 
-export function RestaurantCard({ restaurant }) {
+/** priority: the card is above the fold on first load, so its image shouldn't wait for lazy loading. */
+export function RestaurantCard({ restaurant, priority = false }) {
   const { id, name, isOpen, street, city, imageUrl, startingPrice, avgPrepTimeMinutes, pureVeg } = restaurant;
   const location = [street, city].filter(Boolean).join(", ");
+  const prefetch = usePrefetchRestaurant();
+  const warm = () => prefetch(id);
 
   return (
     <Link
       to={`/restaurants/${id}`}
+      onMouseEnter={warm}
+      onFocus={warm}
+      onTouchStart={warm}
       className="group flex flex-col overflow-hidden rounded-2xl border bg-card shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none"
     >
       <div className="relative">
@@ -22,6 +29,8 @@ export function RestaurantCard({ restaurant }) {
           name={name}
           width={640}
           height={400}
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          priority={priority}
           className="aspect-[16/10] w-full"
           imgClassName={cn("transition-transform duration-500 group-hover:scale-105", !isOpen && "grayscale")}
         />

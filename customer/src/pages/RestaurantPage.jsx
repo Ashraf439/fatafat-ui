@@ -108,6 +108,8 @@ export default function RestaurantPage() {
             name={r.name}
             width={1400}
             height={500}
+            sizes="(min-width: 1280px) 1216px, 100vw"
+            priority
             className="h-44 w-full sm:h-64"
             imgClassName={cn(!canOrder && "grayscale")}
           />

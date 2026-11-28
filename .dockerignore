@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+**/.vite
+# Real env files stay out of images; pass values as build args instead.
+**/.env
+**/.env.local
+**/.env.*.local
+.git
+.claude
