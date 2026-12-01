@@ -41,7 +41,7 @@ export function DeliveryPage() {
 
 function ActiveDelivery({ delivery, onCompleted }) {
   const queryClient = useQueryClient();
-  const { position, freshPosition, positionError } = useShift();
+  const { position, freshPosition, warmPosition, positionError } = useShift();
   const stage = STAGES[delivery.status] ?? STAGES.PENDING;
 
   const pickup = point(delivery.pickupLatitude, delivery.pickupLongitude);
@@ -100,6 +100,8 @@ function ActiveDelivery({ delivery, onCompleted }) {
   const onPrimary = () => {
     if (stage.action.next === "DELIVERED") {
       advance.reset();
+      // Start the GPS now so a fix is usually ready by the time the OTP / cash step is done.
+      warmPosition();
       setCompleteOpen(true);
     } else if (stage.action.confirm && !confirmPickup) {
       setConfirmPickup(true);

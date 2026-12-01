@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { registerRestaurant, resendVerification, login } from "../api/auth";
-import { StatusScreen, IconMail } from "../components/StatusScreen";
+import { IconMail } from "../components/StatusScreen";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { AuthLayout } from "@/components/AuthLayout";
 
 const Signup = () => {
   const [searchParams] = useSearchParams();
@@ -76,141 +76,122 @@ const Signup = () => {
     if (mode === "login") handleLogin();
   };
 
+  const errorBox = error && (
+    <p role="alert" className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">
+      {error}
+    </p>
+  );
+  const noticeBox = notice && (
+    <p role="status" className="rounded-lg bg-green-100 px-3 py-2 text-sm font-medium text-green-800">
+      {notice}
+    </p>
+  );
+  const backToSignIn = (
+    <Link to="/login" className="font-semibold text-primary hover:underline">
+      Back to sign in
+    </Link>
+  );
+
   if (mode === "awaiting-verification") {
     return (
-      <StatusScreen
-        icon={<IconMail />}
-        tone="accent"
-        eyebrow="Signup"
-        title="Check your email"
-        message={
-          <>
-            We've sent a verification link to{" "}
-            <strong className="text-foreground">{formInput.email || "your email"}</strong>. Click it to
-            activate your account.
-          </>
-        }
-        error={error}
-      >
-        <Button onClick={handleResend} disabled={loading} className="w-full">
-          {loading ? "Sending…" : "Resend link"}
-        </Button>
-        {notice && (
-          <p className="mt-3 rounded-md bg-foreground/5 px-3 py-2 text-sm text-foreground/80">{notice}</p>
-        )}
-      </StatusScreen>
+      <AuthLayout title="Check your email" subtitle="One more step to activate your account." footer={backToSignIn}>
+        <div className="grid gap-4">
+          <div className="flex items-start gap-3 rounded-xl bg-accent px-4 py-3 text-sm text-accent-foreground">
+            <IconMail />
+            <p>
+              We've sent a verification link to <strong>{formInput.email || "your email"}</strong>. Click it to
+              activate your account.
+            </p>
+          </div>
+          {errorBox}
+          {noticeBox}
+          <Button size="lg" variant="outline" onClick={handleResend} disabled={loading}>
+            {loading ? "Sending…" : "Resend link"}
+          </Button>
+        </div>
+      </AuthLayout>
     );
   }
 
   if (mode === "verify-failed") {
     return (
-      <StatusScreen
-        icon={<IconMail />}
-        tone="danger"
-        eyebrow="Signup"
+      <AuthLayout
         title="Verification failed"
-        message="That link is invalid or expired. Enter your email to get a new one."
-        error={error}
+        subtitle="That link is invalid or expired. Enter your email to get a new one."
+        footer={backToSignIn}
       >
-        <form onSubmit={(e) => e.preventDefault()} className="space-y-3">
-          <Input
-            value={formInput.email}
-            onChange={(e) => setFormInput({ ...formInput, email: e.target.value })}
-            type="email"
-            placeholder="Email"
-            autoComplete="email"
-          />
-          <Input
-            value={formInput.password}
-            onChange={(e) => setFormInput({ ...formInput, password: e.target.value })}
-            type="password"
-            placeholder="Password"
-            autoComplete="current-password"
-          />
-          <Button
-            onClick={handleResend}
-            disabled={!formInput.email || loading}
-            className="w-full"
-          >
+        <form onSubmit={(e) => e.preventDefault()} className="grid gap-4">
+          <div className="grid gap-1.5">
+            <Label htmlFor="resend-email">Email</Label>
+            <Input
+              id="resend-email"
+              value={formInput.email}
+              onChange={(e) => setFormInput({ ...formInput, email: e.target.value })}
+              type="email"
+              autoComplete="email"
+              inputMode="email"
+              className="h-12"
+            />
+          </div>
+          {errorBox}
+          {noticeBox}
+          <Button size="lg" onClick={handleResend} disabled={!formInput.email || loading}>
             {loading ? "Sending…" : "Resend verification link"}
           </Button>
-          {notice && (
-            <p className="rounded-md bg-foreground/5 px-3 py-2 text-sm text-foreground/80">{notice}</p>
-          )}
         </form>
-      </StatusScreen>
+      </AuthLayout>
     );
   }
 
   return (
-    <div className="flex min-h-screen flex-col justify-center overflow-hidden bg-background p-6">
-      {(mode === "register" || mode === "login") && (
-        <Card className="mx-auto w-full max-w-xl">
-          <CardHeader>
-            <h1 className="text-center text-2xl font-bold text-foreground">Signup</h1>
-            <p className="text-center text-sm text-muted-foreground">
-              Create your restaurant account to get started.
-            </p>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="space-y-1.5">
-                <Label htmlFor="signup-email">Email</Label>
-                <Input
-                  id="signup-email"
-                  value={formInput.email}
-                  onChange={(e) => setFormInput({ ...formInput, email: e.target.value })}
-                  type="email"
-                  autoComplete="email"
-                  required
-                />
-              </div>
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <Label htmlFor="signup-password">Password</Label>
-                  <a href="#" className="text-xs font-medium text-primary hover:underline">
-                    Forgot Password?
-                  </a>
-                </div>
-                <Input
-                  id="signup-password"
-                  value={formInput.password}
-                  onChange={(e) => setFormInput({ ...formInput, password: e.target.value })}
-                  type="password"
-                  autoComplete="new-password"
-                  required
-                />
-              </div>
+    <AuthLayout
+      title={mode === "login" ? "Email verified" : "Register your restaurant"}
+      subtitle={
+        mode === "login" ? "Sign in to continue onboarding." : "Create your account to start onboarding."
+      }
+      footer={
+        <>
+          Already have an account?{" "}
+          <Link to="/login" className="font-semibold text-primary hover:underline">
+            Sign in
+          </Link>
+        </>
+      }
+    >
+      <form onSubmit={handleSubmit} className="grid gap-4" noValidate>
+        <div className="grid gap-1.5">
+          <Label htmlFor="signup-email">Email</Label>
+          <Input
+            id="signup-email"
+            value={formInput.email}
+            onChange={(e) => setFormInput({ ...formInput, email: e.target.value })}
+            type="email"
+            autoComplete="email"
+            inputMode="email"
+            className="h-12"
+            required
+          />
+        </div>
+        <div className="grid gap-1.5">
+          <Label htmlFor="signup-password">Password</Label>
+          <Input
+            id="signup-password"
+            value={formInput.password}
+            onChange={(e) => setFormInput({ ...formInput, password: e.target.value })}
+            type="password"
+            autoComplete={mode === "login" ? "current-password" : "new-password"}
+            className="h-12"
+            required
+          />
+        </div>
 
-              {error && (
-                <p role="alert" className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">
-                  {error}
-                </p>
-              )}
+        {errorBox}
 
-              <Button
-                type="submit"
-                disabled={!formInput.email || !formInput.password || loading}
-                className="w-full"
-              >
-                {loading ? "Signing up…" : "Sign Up"}
-              </Button>
-            </form>
-
-            <p className="mt-6 text-center text-xs text-muted-foreground">
-              Already have an account?{" "}
-              <button
-                type="button"
-                onClick={() => navigate("/")}
-                className="font-semibold text-primary hover:underline"
-              >
-                Login
-              </button>
-            </p>
-          </CardContent>
-        </Card>
-      )}
-    </div>
+        <Button type="submit" size="lg" disabled={!formInput.email || !formInput.password || loading}>
+          {mode === "login" ? (loading ? "Signing in…" : "Sign in") : loading ? "Signing up…" : "Sign up"}
+        </Button>
+      </form>
+    </AuthLayout>
   );
 };
 

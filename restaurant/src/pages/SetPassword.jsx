@@ -4,6 +4,7 @@ import { setPassword } from "../api/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { AuthLayout } from "@/components/AuthLayout";
 
 export default function SetPassword() {
   const [params] = useSearchParams();
@@ -32,30 +33,65 @@ export default function SetPassword() {
   }
 
   if (!token) {
-    return <p className="p-6">This link is missing its token. <Link to="/forgot-password" className="text-primary underline">Request a new one</Link>.</p>;
+    return (
+      <AuthLayout title="Link not valid" subtitle="This password link is missing its token.">
+        <Button asChild size="lg" className="w-full">
+          <Link to="/forgot-password">Request a new link</Link>
+        </Button>
+      </AuthLayout>
+    );
   }
 
   return (
-    <div className="mx-auto mt-20 max-w-sm space-y-4 p-6">
-      <h1 className="text-xl font-semibold">Set your password</h1>
+    <AuthLayout
+      title="Set your password"
+      subtitle="Choose a strong password you don't use elsewhere."
+      footer={
+        <Link to="/login" className="font-semibold text-primary hover:underline">
+          Back to sign in
+        </Link>
+      }
+    >
       {done ? (
-        <p>Password set. Redirecting to login…</p>
+        <p role="status" className="rounded-lg bg-green-100 px-3 py-2 text-sm font-medium text-green-800">
+          Password set. Redirecting to sign in…
+        </p>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-1.5">
+        <form onSubmit={handleSubmit} className="grid gap-4">
+          <div className="grid gap-1.5">
             <Label htmlFor="pw">New password</Label>
-            <Input id="pw" type="password" value={password} onChange={(e) => setPasswordValue(e.target.value)} required />
+            <Input
+              id="pw"
+              type="password"
+              autoComplete="new-password"
+              className="h-12"
+              value={password}
+              onChange={(e) => setPasswordValue(e.target.value)}
+              required
+            />
           </div>
-          <div className="space-y-1.5">
+          <div className="grid gap-1.5">
             <Label htmlFor="pw2">Confirm password</Label>
-            <Input id="pw2" type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} required />
+            <Input
+              id="pw2"
+              type="password"
+              autoComplete="new-password"
+              className="h-12"
+              value={confirm}
+              onChange={(e) => setConfirm(e.target.value)}
+              required
+            />
           </div>
-          {error && <p className="text-sm text-red-600">{error}</p>}
-          <Button type="submit" disabled={loading} className="w-full">
+          {error && (
+            <p role="alert" className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">
+              {error}
+            </p>
+          )}
+          <Button type="submit" size="lg" disabled={loading || !password || !confirm}>
             {loading ? "Saving…" : "Set password"}
           </Button>
         </form>
       )}
-    </div>
+    </AuthLayout>
   );
 }

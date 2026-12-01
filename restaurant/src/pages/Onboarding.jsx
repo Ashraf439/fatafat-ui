@@ -30,6 +30,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input as TextInput } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { MapAddressPicker } from "../components/MapAddressPicker";
 import { Loader2 } from "lucide-react";
 
@@ -497,28 +498,18 @@ const ApplicationForm = () => {
                     key={day.key}
                     className="flex items-center gap-3 rounded-lg border border-border px-3 py-2.5"
                   >
-                    <button
-                      type="button"
-                      role="switch"
-                      aria-checked={slot.enabled}
-                      onClick={() =>
+                    <Switch
+                      checked={slot.enabled}
+                      aria-label={`Open on ${day.label}`}
+                      onCheckedChange={(enabled) =>
                         updateForm({
                           timingsByDay: {
                             ...form.timingsByDay,
-                            [day.key]: { ...slot, enabled: !slot.enabled },
+                            [day.key]: { ...slot, enabled },
                           },
                         })
                       }
-                      className={`relative h-5 w-9 shrink-0 rounded-full transition-colors ${
-                        slot.enabled ? "bg-primary" : "bg-muted"
-                      }`}
-                    >
-                      <span
-                        className={`absolute top-0.5 size-4 rounded-full bg-white transition-transform ${
-                          slot.enabled ? "translate-x-4.5" : "translate-x-0.5"
-                        }`}
-                      />
-                    </button>
+                    />
 
                     <span className="w-24 shrink-0 text-sm font-medium text-foreground">
                       {day.label}

@@ -10,6 +10,10 @@ import { useWakeLock } from "./useWakeLock";
 
 const ShiftContext = createContext(null);
 
+/** A tracked position this fresh and this accurate is good enough to mark an order delivered. */
+const RECENT_FIX_MS = 20_000;
+const GOOD_ACCURACY_M = 100;
+
 /**
  * Everything about the rider's shift, shared by every screen:
  * - profile (verification state, availability, jobs topic)
@@ -194,9 +198,47 @@ export function ShiftProvider({ children }) {
     availability.mutate(false);
   }, [active, availability]);
 
-  /** Fresh GPS fix for actions that the backend checks against your location. */
+  /*
+   * Location for actions the backend checks against where you are (marking delivered).
+   * Waiting for a brand-new GPS fix at a doorstep can take 5–15 s, so in order:
+   *   1. the live position the watch already has, if it's recent and accurate enough;
+   *   2. a fix that warmPosition() started earlier (when the confirm dialog opened);
+   *   3. only then, a new one-off fix.
+   * The backend still enforces the handoff radius, so this only changes how fast we answer.
+   */
+  const positionRefForChecks = useRef(position);
+  useEffect(() => {
+    positionRefForChecks.current = position;
+  }, [position]);
+  const warming = useRef(null);
+
+  const warmPosition = useCallback(() => {
+    if (warming.current) return warming.current;
+    const p = getCurrentPosition({ maximumAge: 5_000, timeout: 20_000 })
+      .then((fix) => {
+        setPosition(fix);
+        return fix;
+      })
+      .finally(() => {
+        // Let a later dialog open start a new one; a settled fix is still in `position`.
+        if (warming.current === p) warming.current = null;
+      });
+    p.catch(() => {}); // a failed warm-up is retried by freshPosition, not reported here
+    warming.current = p;
+    return p;
+  }, []);
+
   const freshPosition = useCallback(async () => {
-    const fix = await getCurrentPosition({ maximumAge: 3_000 });
+    const usable = (fix) =>
+      fix && Date.now() - fix.at < RECENT_FIX_MS && (fix.accuracy == null || fix.accuracy <= GOOD_ACCURACY_M);
+
+    const live = positionRefForChecks.current;
+    if (usable(live)) return live;
+    if (warming.current) {
+      const fix = await warming.current.catch(() => null);
+      if (fix) return fix;
+    }
+    const fix = await getCurrentPosition({ maximumAge: 5_000 });
     setPosition(fix);
     return fix;
   }, []);
@@ -216,13 +258,14 @@ export function ShiftProvider({ children }) {
       goOnline,
       goOffline,
       freshPosition,
+      warmPosition,
       openOrders: openOrdersQuery.data?.orders ?? [],
       openOrdersCity: openOrdersQuery.data ? openOrdersQuery.data.city : profile?.operatingCity ?? null,
       openOrdersQuery,
       claimOrder: claim.mutateAsync,
       claimingOrderId: claim.isPending ? claim.variables : null,
     }),
-    [profile, profileQuery, approved, active, activeQuery, onShift, position, positionError, connected, availability.isPending, goOnline, goOffline, freshPosition, openOrdersQuery, claim.mutateAsync, claim.isPending, claim.variables],
+    [profile, profileQuery, approved, active, activeQuery, onShift, position, positionError, connected, availability.isPending, goOnline, goOffline, freshPosition, warmPosition, openOrdersQuery, claim.mutateAsync, claim.isPending, claim.variables],
   );
 
   return <ShiftContext value={value}>{children}</ShiftContext>;

@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
-import { CalendarDays, Loader2, Mail, MapPin, Pencil, Phone, ShieldCheck, Store, UserRound, X } from "lucide-react";
+import { CalendarDays, Camera, ImagePlus, Loader2, Mail, MapPin, Pencil, Phone, ShieldCheck, Store, UserRound, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -8,7 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "../context/AuthContext";
-import { getMyRestaurantProfile, updateMyRestaurantProfile } from "../api/restaurant";
+import { getMyRestaurantProfile, updateMyRestaurantProfile, uploadRestaurantImage } from "../api/restaurant";
+import { optimizedImage } from "../lib/images";
 import { MapAddressPicker } from "../components/MapAddressPicker";
 import { ViewOnMap } from "../components/ViewOnMap";
 
@@ -225,6 +226,13 @@ export default function Profile() {
         </Card>
       ) : (
         <Card className="space-y-4 p-4">
+          <CoverPhoto
+            imageUrl={profile.imageUrl}
+            name={profile.name}
+            canEdit={canEdit}
+            onChange={(imageUrl) => setProfile((p) => ({ ...p, imageUrl }))}
+          />
+
           <div className="flex items-center gap-3">
             <span className="flex size-12 items-center justify-center rounded-xl bg-accent text-primary">
               <Store className="size-6" />
@@ -258,6 +266,67 @@ export default function Profile() {
         </Card>
       )}
 
+    </div>
+  );
+}
+
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+
+/** Restaurant cover photo (shown to customers on the restaurant page), with upload/replace. */
+function CoverPhoto({ imageUrl, name, canEdit, onChange }) {
+  const inputRef = useRef(null);
+  const [uploading, setUploading] = useState(false);
+
+  async function handleFile(e) {
+    const file = e.target.files?.[0];
+    e.target.value = ""; // allow picking the same file again
+    if (!file) return;
+    if (!IMAGE_TYPES.includes(file.type)) return toast.error("Please choose a JPEG, PNG or WEBP image.");
+    if (file.size > MAX_IMAGE_BYTES) return toast.error("That photo is over 5 MB. Please pick a smaller one.");
+
+    setUploading(true);
+    try {
+      const res = await uploadRestaurantImage(file);
+      onChange(res.imageUrl);
+      toast.success("Restaurant photo updated.");
+    } catch (err) {
+      toast.error(err.message || "Couldn't upload the photo.");
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  return (
+    <div className="relative aspect-[16/7] overflow-hidden rounded-xl bg-muted">
+      {imageUrl ? (
+        <img
+          src={optimizedImage(imageUrl, { width: 1200 })}
+          alt={`${name} cover`}
+          className="size-full object-cover"
+        />
+      ) : (
+        <div className="flex size-full flex-col items-center justify-center gap-1.5 text-center text-sm text-muted-foreground">
+          <ImagePlus className="size-7" />
+          {canEdit ? "Add a photo so customers recognise your restaurant." : "No restaurant photo yet."}
+        </div>
+      )}
+
+      {canEdit && (
+        <>
+          <input ref={inputRef} type="file" accept={IMAGE_TYPES.join(",")} className="hidden" onChange={handleFile} />
+          <Button
+            size="sm"
+            variant="outline"
+            className="absolute right-3 bottom-3 shadow-sm"
+            onClick={() => inputRef.current?.click()}
+            disabled={uploading}
+          >
+            {uploading ? <Loader2 className="animate-spin" /> : <Camera />}
+            {uploading ? "Uploading…" : imageUrl ? "Change photo" : "Upload photo"}
+          </Button>
+        </>
+      )}
     </div>
   );
 }

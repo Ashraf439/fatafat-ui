@@ -7,7 +7,7 @@ import { useAuth } from "../context/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { AuthLayout } from "@/components/AuthLayout";
 
 const Login = () => {
   const navigateTo = useNavigate();
@@ -40,74 +40,62 @@ const Login = () => {
   }
 
   return (
-    <div className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-background p-6">
-      <Card className="mx-auto w-full lg:max-w-md">
-        <CardHeader>
-          <h1 className="text-center text-2xl font-bold text-foreground">Login</h1>
-          <p className="text-center text-sm text-muted-foreground">
-            Sign in to manage your restaurant.
+    <AuthLayout
+      title="Welcome back"
+      subtitle="Sign in to manage your restaurant."
+      footer={
+        <>
+          New to Fatafat?{" "}
+          <Link to="/signup" className="font-semibold text-primary hover:underline">
+            Register your restaurant
+          </Link>
+        </>
+      }
+    >
+      <form onSubmit={handleSubmit} className="grid gap-4" noValidate>
+        <div className="grid gap-1.5">
+          <Label htmlFor="email">Email</Label>
+          <Input
+            id="email"
+            value={formInput.email}
+            onChange={(e) => setFormInput({ ...formInput, email: e.target.value })}
+            type="email"
+            autoComplete="email"
+            inputMode="email"
+            className="h-12"
+            required
+          />
+        </div>
+
+        <div className="grid gap-1.5">
+          <div className="flex items-center justify-between">
+            <Label htmlFor="password">Password</Label>
+            <Link to="/forgot-password" className="text-xs font-semibold text-primary hover:underline">
+              Forgot password?
+            </Link>
+          </div>
+          <Input
+            id="password"
+            value={formInput.password}
+            onChange={(e) => setFormInput({ ...formInput, password: e.target.value })}
+            type="password"
+            autoComplete="current-password"
+            className="h-12"
+            required
+          />
+        </div>
+
+        {error && (
+          <p role="alert" className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">
+            {error}
           </p>
-        </CardHeader>
+        )}
 
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-1.5">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                value={formInput.email}
-                onChange={(e) => setFormInput({ ...formInput, email: e.target.value })}
-                type="email"
-                autoComplete="email"
-                required
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <Label htmlFor="password">Password</Label>
-                <Link to="/forgot-password" className="text-xs font-medium text-primary hover:underline">
-                  Forgot password?
-                </Link>
-              </div>
-              <Input
-                id="password"
-                value={formInput.password}
-                onChange={(e) => setFormInput({ ...formInput, password: e.target.value })}
-                type="password"
-                autoComplete="current-password"
-                required
-              />
-            </div>
-
-            {error && (
-              <p role="alert" className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">
-                {error}
-              </p>
-            )}
-
-            <Button
-              type="submit"
-              disabled={!formInput.email || !formInput.password || loading}
-              className="w-full"
-            >
-              {loading ? "Logging in…" : "Login"}
-            </Button>
-          </form>
-
-          <p className="mt-6 text-center text-xs text-muted-foreground">
-            Don't have an account?{" "}
-            <button
-              type="button"
-              onClick={() => navigateTo("/signup")}
-              className="font-semibold text-primary hover:underline"
-            >
-              Sign up
-            </button>
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+        <Button type="submit" size="lg" disabled={!formInput.email || !formInput.password || loading}>
+          {loading ? "Signing in…" : "Sign in"}
+        </Button>
+      </form>
+    </AuthLayout>
   );
 };
 

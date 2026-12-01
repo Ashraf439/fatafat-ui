@@ -19,3 +19,9 @@ export function getMyRestaurantProfile() {
 export function updateMyRestaurantProfile(payload) {
   return apiFetch("/api/restaurant/me/profile", { method: "PATCH", body: JSON.stringify(payload) });
 }
+/** Upload/replace the restaurant's cover photo. Resolves to { imageUrl }. */
+export function uploadRestaurantImage(file) {
+  const formData = new FormData();
+  formData.append("file", file);
+  return apiFetch("/api/restaurant/image", { method: "POST", body: formData });
+}

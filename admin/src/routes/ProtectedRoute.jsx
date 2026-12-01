@@ -3,8 +3,8 @@ import { useAuth } from "../context/AuthContext";
 
 function FullScreenSpinner() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#FFFACD]">
-      <span className="w-6 h-6 border-2 border-[#7C0B03] border-t-transparent rounded-full animate-spin" />
+    <div className="flex min-h-screen items-center justify-center bg-background">
+      <span className="size-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
     </div>
   );
 }
