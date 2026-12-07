@@ -62,7 +62,9 @@ export function cartSubtotal(cart) {
 
 export function loadCart() {
   try {
-    const raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+    // v1 carts held numeric ids from before the UUID switch; they can't be checked out, so drop them.
+    localStorage.removeItem(LEGACY_STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return EMPTY_CART;
     const parsed = JSON.parse(raw);
     const valid =

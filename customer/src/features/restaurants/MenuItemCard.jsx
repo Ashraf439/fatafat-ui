@@ -25,16 +25,18 @@ export function MenuItemCard({ item, restaurant, canOrder }) {
   };
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border bg-card">
-      <div className="relative aspect-square w-full">
+    // Phones: a full-width row (details left, photo right, controls underneath).
+    // From sm up: the classic card with the photo on top.
+    <article className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 overflow-hidden rounded-xl border bg-card p-3 sm:flex sm:flex-col sm:gap-0 sm:p-0">
+      <div className="relative col-start-2 row-start-1 size-28 overflow-hidden rounded-lg sm:aspect-square sm:size-auto sm:w-full sm:rounded-none">
         <SmartImage src={item.imageUrl} name={item.dishName} width={320} height={320} className="h-full w-full" />
-        <WishlistButton item={item} restaurant={restaurant} className="absolute right-2 top-2" />
+        <WishlistButton item={item} restaurant={restaurant} className="absolute right-1.5 top-1.5 sm:right-2 sm:top-2" />
       </div>
 
-      <div className="flex flex-1 flex-col gap-2 p-3">
+      <div className="col-start-1 row-start-1 flex min-w-0 flex-col gap-1.5 sm:flex-1 sm:gap-2 sm:px-3 sm:pt-3">
         <div className="flex items-start gap-1.5">
           <FoodTypeMark type={item.foodType} className="mt-0.5" />
-          <h4 className="line-clamp-2 text-sm font-medium leading-snug">{item.dishName}</h4>
+          <h4 className="line-clamp-2 text-sm font-semibold leading-snug">{item.dishName}</h4>
         </div>
 
         <p className="text-base font-bold">{formatPrice(item.price)}</p>
@@ -50,10 +52,11 @@ export function MenuItemCard({ item, restaurant, canOrder }) {
         {item.description && (
           <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">{item.description}</p>
         )}
+      </div>
 
-        <div className="mt-auto pt-1">
+      <div className="col-span-2 sm:p-3 sm:pt-2">
           {canOrder ? (
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <div className="inline-flex h-10 shrink-0 items-center overflow-hidden rounded-full border bg-card">
                 <button
                   type="button"
@@ -79,7 +82,7 @@ export function MenuItemCard({ item, restaurant, canOrder }) {
               </div>
 
               <Button
-                className="h-10 min-w-0 flex-1 rounded-full bg-foreground px-2 font-semibold text-background hover:bg-foreground/90"
+                className="h-10 min-w-24 flex-1 rounded-full bg-foreground px-2 font-semibold text-background hover:bg-foreground/90"
                 onClick={handleAdd}
                 aria-label={`Add ${qty} × ${item.dishName} to cart for ${formatPrice(total)}`}
               >
@@ -91,7 +94,6 @@ export function MenuItemCard({ item, restaurant, canOrder }) {
               Closed
             </Button>
           )}
-        </div>
       </div>
     </article>
   );

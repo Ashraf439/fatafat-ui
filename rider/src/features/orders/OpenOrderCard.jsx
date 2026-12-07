@@ -38,7 +38,7 @@ export function OpenOrderCard({ order, distanceToPickup, claiming, disabled, onA
         </span>
       </div>
 
-      <div className="mt-3 grid gap-1">
+      <div className="mt-3 grid grid-cols-1 gap-1">
         <div className="flex gap-2.5">
           <Store className="mt-0.5 size-4 shrink-0 text-primary" />
           <div className="min-w-0">

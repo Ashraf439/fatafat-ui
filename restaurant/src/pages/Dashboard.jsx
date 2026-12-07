@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { ClipboardList, LineChart, Users, UtensilsCrossed } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { RestaurantToggle } from "../components/layout/RestaurantToggle";
@@ -37,13 +37,11 @@ const Dashboard = () => {
   return (
     <div className="flex h-dvh flex-col bg-background">
       <header className="shrink-0 border-b bg-card/90 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
-          <Link to="/dashboard/orders" aria-label="Go to orders">
-            <Brand />
-          </Link>
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-4 sm:px-6">
+          <Brand to="/dashboard/orders" label="Go to orders" />
           {!onboarding && <RestaurantSwitcher />}
 
-          <nav aria-label="Dashboard sections" className="ml-2 hidden items-center gap-1 md:flex">
+          <nav aria-label="Dashboard sections" className="ml-2 hidden items-center gap-1 lg:flex">
             {tabs.map((tab) => (
               <NavLink
                 key={tab.path}
@@ -61,14 +59,14 @@ const Dashboard = () => {
             ))}
           </nav>
 
-          <div className="ml-auto flex items-center gap-3">
+          <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
             {!onboarding && <RestaurantToggle />}
             <AccountMenu />
           </div>
         </div>
       </header>
 
-      <main className="mx-auto min-h-0 w-full max-w-7xl flex-1 overflow-y-auto p-4 pb-24 sm:p-6 md:pb-8">
+      <main className="mx-auto min-h-0 w-full max-w-7xl flex-1 overflow-y-auto p-4 pb-24 sm:p-6 lg:pb-8">
         {emptyDashboard ? (
           <div className="rounded-xl border bg-card p-6 shadow-xs">
             <p className="text-muted-foreground">No sections available for your role yet.</p>
@@ -81,7 +79,7 @@ const Dashboard = () => {
       <nav
         aria-label="Dashboard sections"
         hidden={tabs.length === 0}
-        className="fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 backdrop-blur md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 backdrop-blur lg:hidden"
       >
         <div className="mx-auto grid max-w-md" style={{ gridTemplateColumns: `repeat(${tabs.length || 1}, minmax(0, 1fr))` }}>
           {tabs.map((tab) => (

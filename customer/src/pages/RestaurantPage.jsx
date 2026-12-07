@@ -96,13 +96,14 @@ export default function RestaurantPage() {
     document.getElementById(`category-${index}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   return (
-    <div className={cn("space-y-6", showCartBar && "pb-24")}>
+    <div className="space-y-6">
       <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-foreground">
         <ArrowLeft className="size-4" /> All restaurants
       </Link>
 
       <header className="overflow-hidden rounded-3xl border bg-card shadow-xs">
-        <div className="relative">
+        {/* The image fills the box; the text sits in normal flow so a long name grows the box instead of being cut off. */}
+        <div className="relative flex min-h-44 flex-col justify-end sm:min-h-64">
           <SmartImage
             src={r.imageUrl}
             name={r.name}
@@ -110,13 +111,13 @@ export default function RestaurantPage() {
             height={500}
             sizes="(min-width: 1280px) 1216px, 100vw"
             priority
-            className="h-44 w-full sm:h-64"
+            className="absolute inset-0 size-full"
             imgClassName={cn(!canOrder && "grayscale")}
           />
           <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/10 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 p-5 text-white sm:p-7">
+          <div className="relative flex flex-wrap items-end justify-between gap-3 p-5 pt-12 text-white sm:p-7 sm:pt-16">
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-2xl font-extrabold tracking-tight drop-shadow sm:text-4xl">{r.name}</h1>
+              <h1 className="text-xl font-extrabold tracking-tight drop-shadow wrap-anywhere sm:text-4xl">{r.name}</h1>
               {r.rating != null && (
                 <span className="flex items-center gap-1 rounded-full bg-white/90 px-2 py-1 text-sm font-bold text-foreground shadow-sm">
                   <Star className="size-3.5 fill-warning text-warning" />
@@ -252,7 +253,7 @@ export default function RestaurantPage() {
                   <MenuItemRow key={item.id} item={item} restaurant={restaurantRef} canOrder={canOrder} />
                 ))}
               </div>       */}
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
                 {s.items.map((item) => (
                   <MenuItemCard key={item.id} item={item} restaurant={restaurantRef} canOrder={canOrder} />
                 ))}
@@ -263,7 +264,7 @@ export default function RestaurantPage() {
       )}
 
       {showCartBar && (
-        <div className="fixed inset-x-0 bottom-0 z-40 p-3">
+        <div data-bottom-bar className="fixed inset-x-0 bottom-0 z-40 p-3">
           <button
             type="button"
             onClick={() => setOpen(true)}

@@ -69,6 +69,8 @@ export function OrderTimeline({ status, cancelReason }) {
               <p
                 className={cn(
                   "mt-2 text-xs leading-tight font-bold sm:text-sm",
+                  // Five labels don't fit side by side on a phone: keep only the current one there.
+                  !current && "hidden sm:block",
                   current && "text-primary",
                   !done && !current && "text-muted-foreground",
                 )}

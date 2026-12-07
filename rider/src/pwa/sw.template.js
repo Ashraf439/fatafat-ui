@@ -38,18 +38,24 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(request)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put("/index.html", copy));
+          // Only a good page may replace the cached shell; a 502 from a proxy must not.
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put("/index.html", copy));
+          }
           return res;
         })
-        .catch(() => caches.match("/index.html")),
+        .catch(() => caches.match("/index.html", { ignoreVary: true })),
     );
     return;
   }
 
   if (url.pathname.startsWith("/assets/") || SHELL.includes(url.pathname)) {
     event.respondWith(
-      caches.match(request).then(
+      // ignoreVary: a server may send "Vary: Origin", and module scripts are requested with an
+      // Origin header the precache request didn't have; without this, lazy screens miss the cache
+      // and fail offline. These files are content-hashed, so the variant never matters.
+      caches.match(request, { ignoreVary: true }).then(
         (hit) =>
           hit ||
           fetch(request).then((res) => {

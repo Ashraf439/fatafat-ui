@@ -95,7 +95,7 @@ export function HistoryPage() {
           <p className="mt-1 text-sm text-muted-foreground">Finished orders will show up here.</p>
         </div>
       ) : (
-        <div className="mt-4 grid gap-5">
+        <div className="mt-4 grid grid-cols-1 gap-5">
           {groups.map((group) => (
             <section key={group.label}>
               <h2 className="mb-2 px-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">
@@ -133,30 +133,32 @@ function HistoryRow({ item }) {
         <XCircle className="mt-0.5 size-5 shrink-0 text-destructive" />
       )}
       <div className="min-w-0 flex-1">
-        <div className="flex items-center justify-between gap-2">
-          <p className="flex min-w-0 items-center gap-1.5 font-bold">
-            <Store className="size-3.5 shrink-0 text-muted-foreground" />
-            <span className="truncate">{item.restaurantName}</span>
+        <div className="flex items-start justify-between gap-3">
+          <p className="flex min-w-0 items-start gap-1.5 font-bold leading-snug">
+            <Store className="mt-1 size-3.5 shrink-0 text-muted-foreground" />
+            <span className="line-clamp-2">{item.restaurantName}</span>
           </p>
-          <span className="shrink-0 text-xs font-semibold text-muted-foreground">{orderRef(item)}</span>
+          <span className="shrink-0 font-extrabold tabular-nums">{formatPrice(item.totalAmount)}</span>
         </div>
-        <p className="truncate text-sm text-muted-foreground">
+        <p className="mt-0.5 truncate text-sm text-muted-foreground">
           {item.dropArea || "Customer"} · {item.itemCount} item{item.itemCount === 1 ? "" : "s"}
         </p>
-        <div className="mt-1.5 flex items-center justify-between text-xs">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-xs">
           <span className="text-muted-foreground">
             {delivered
               ? `Delivered ${formatTimeOfDay(item.deliveredAt)}`
               : `Cancelled · assigned ${formatTimeOfDay(item.assignedAt)}`}
+            {" · "}
+            <span className="font-semibold">{orderRef(item)}</span>
           </span>
           <span
             className={cn(
-              "inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-bold",
+              "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 font-bold",
               cash ? "bg-amber-100 text-amber-800" : "bg-green-100 text-green-800",
             )}
           >
             {cash ? <Banknote className="size-3" /> : <CreditCard className="size-3" />}
-            {cash ? (item.codCollected ? "Cash collected" : "Cash") : "Paid online"} · {formatPrice(item.totalAmount)}
+            {cash ? (item.codCollected ? "Cash collected" : "Cash") : "Paid online"}
           </span>
         </div>
       </div>

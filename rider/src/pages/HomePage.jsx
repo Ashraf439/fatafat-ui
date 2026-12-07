@@ -54,7 +54,7 @@ export function HomePage() {
         </div>
       </header>
 
-      <div className="-mt-10 grid gap-3 px-4">
+      <div className="-mt-10 grid grid-cols-1 gap-3 px-4">
         <div className="rounded-2xl border bg-card p-4 shadow-sm">
           {onShift ? (
             <Button
@@ -94,7 +94,7 @@ export function HomePage() {
         ) : (
           <div className="rounded-2xl border bg-card p-5">
             <p className="font-bold">Before you go online</p>
-            <ul className="mt-2 grid gap-1.5 text-sm text-muted-foreground">
+            <ul className="mt-2 grid grid-cols-1 gap-1.5 text-sm text-muted-foreground">
               <li>• Allow location access. It's needed to match you with nearby orders.</li>
               <li>• Allow notifications so you hear about new orders.</li>
               <li>• Carry change for cash-on-delivery orders.</li>
@@ -193,7 +193,7 @@ function OpenOrders() {
   };
 
   return (
-    <section className="grid gap-3">
+    <section className="grid grid-cols-1 gap-3">
       <div className="flex items-end justify-between px-1">
         <div>
           <h2 className="text-lg font-extrabold">Open orders</h2>

@@ -113,7 +113,7 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div className="space-y-6 pb-28 lg:pb-0">
+    <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-extrabold tracking-tight">Checkout</h1>
         <p className="text-sm text-muted-foreground">
@@ -276,7 +276,7 @@ export default function CheckoutPage() {
 
       {/* Mobile-only sticky action bar: on small screens the summary card sits above the form
           sections instead of beside them, so without this the CTA would be scrolled out of reach. */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 p-3 backdrop-blur lg:hidden">
+      <div data-bottom-bar="mobile" className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 p-3 backdrop-blur lg:hidden">
         <div className="mx-auto max-w-2xl space-y-1.5">
           {!selectedAddress && !addresses.isPending && (
             <p className="text-center text-xs text-muted-foreground">Add a delivery address to continue.</p>

@@ -79,3 +79,13 @@
     display: none;
   }
 }
+
+/* A page with a fixed bottom action bar reserves room for it, so neither the page nor the footer hides behind it. */
+body:has([data-bottom-bar]) {
+  padding-bottom: 6rem;
+}
+@media (width >= 64rem) {
+  body:has([data-bottom-bar="mobile"]) {
+    padding-bottom: 0;
+  }
+}

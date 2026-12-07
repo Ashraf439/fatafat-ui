@@ -104,8 +104,8 @@ export default function StaffManagement() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl p-6">
-      <div className="mb-8">
+    <div className="mx-auto max-w-3xl">
+      <div className="mb-6 sm:mb-8">
         <h1 className="text-2xl font-bold text-foreground">Staff</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Manage who has access to your restaurant and what they can do.
@@ -113,8 +113,8 @@ export default function StaffManagement() {
       </div>
 
       {/* Add staff form */}
-      <Card className="mb-8">
-        <CardContent className="p-6">
+      <Card className="mb-6 sm:mb-8">
+        <CardContent className="p-4 sm:p-6">
           <h2 className="mb-4 text-sm font-semibold text-foreground">Invite staff</h2>
           <form onSubmit={handleAddStaff} className="flex flex-wrap items-end gap-3">
             <div className="min-w-50 flex-1 space-y-1.5">
@@ -193,13 +193,13 @@ function StaffCard({ member, canRemove, canManagePermissions, onRemove, onPermis
 
   return (
     <Card className="overflow-hidden">
-      <div className="flex items-center justify-between p-4">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-secondary-foreground">
             {initials}
           </div>
-          <div>
-            <p className="text-sm font-medium text-foreground">{member.email}</p>
+          <div className="min-w-0">
+            <p className="wrap-anywhere text-sm font-medium text-foreground">{member.email}</p>
             <div className="mt-0.5 flex items-center gap-1.5">
               <span className="text-xs text-muted-foreground">{ROLE_LABELS[member.role] || member.role}</span>
               <span className="text-muted-foreground/40">·</span>
@@ -210,7 +210,7 @@ function StaffCard({ member, canRemove, canManagePermissions, onRemove, onPermis
           </div>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex shrink-0 items-center gap-4 pl-12 sm:pl-0">
           {canManagePermissions && (
             <button
               onClick={() => setExpanded((e) => !e)}

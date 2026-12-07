@@ -32,7 +32,7 @@ export function CompleteDeliveryDialog({ open, onOpenChange, delivery, distanceT
           <DialogDescription>Hand the order to {delivery.customerName ?? "the customer"}.</DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={submit} className="grid gap-4">
+        <form onSubmit={submit} className="grid grid-cols-1 gap-4">
           <div
             className={cn(
               "flex items-start gap-3 rounded-xl p-3 text-sm",
@@ -61,7 +61,7 @@ export function CompleteDeliveryDialog({ open, onOpenChange, delivery, distanceT
                 autoComplete="one-time-code"
                 placeholder="••••"
                 aria-label="4-digit delivery OTP"
-                className="h-14 rounded-xl border border-input bg-card text-center text-3xl font-extrabold tracking-[0.6em] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/25"
+                className="h-14 w-full min-w-0 rounded-xl border border-input bg-card text-center text-3xl font-extrabold tracking-[0.6em] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/25"
               />
               <span className="text-xs text-muted-foreground">The customer sees it on their order page.</span>
             </label>

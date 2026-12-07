@@ -116,12 +116,12 @@ export default function ProfilePage() {
       ) : (
         <Card className="space-y-4 p-4">
           <div className="flex items-center gap-3">
-            <span className="flex size-12 items-center justify-center rounded-xl bg-accent text-primary">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
               <UserRound className="size-6" />
             </span>
-            <div>
-              <h2 className="text-lg font-bold">{p.name || "Add your name"}</h2>
-              <p className="text-sm text-muted-foreground">{p.email}</p>
+            <div className="min-w-0">
+              <h2 className="text-lg font-bold wrap-anywhere">{p.name || "Add your name"}</h2>
+              <p className="text-sm text-muted-foreground wrap-anywhere">{p.email}</p>
             </div>
           </div>
 

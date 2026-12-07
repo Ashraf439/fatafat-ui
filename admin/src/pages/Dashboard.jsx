@@ -188,7 +188,7 @@ const Dashboard = () => {
               {filtered.length === 0 ? (
                 <EmptyState>No applications currently sit in "{STATUS_LABEL[selectedStatus]}".</EmptyState>
               ) : (
-                <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4">
+                <div className="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-4">
                   {filtered.map((app) => {
                     const pending = !["LIVE", "APPROVED_PENDING_PAYMENT", "REJECTED"].includes(app.status);
                     return (

@@ -51,9 +51,9 @@ function LocationPicker() {
     <Select value={city || ALL_CITIES} onValueChange={handleChange}>
       <SelectTrigger
         aria-label="Delivery city"
-        className="h-9 w-auto gap-1.5 border-0 bg-transparent px-2 font-semibold shadow-none hover:bg-accent"
+        className="h-9 w-auto min-w-0 gap-1.5 border-0 bg-transparent px-2 font-semibold shadow-none hover:bg-accent"
       >
-        <MapPin className="size-4 text-primary" />
+        <MapPin className="size-4 shrink-0 text-primary" />
         <SelectValue placeholder="All cities" />
       </SelectTrigger>
       <SelectContent>
@@ -68,14 +68,14 @@ function LocationPicker() {
   );
 }
 
-export function Logo() {
+export function Logo({ compact = false }) {
   return (
     <Link
       to="/"
       className="flex items-center gap-2 font-extrabold tracking-tight"
     >
       <img src="/favicon.svg" alt="" width="40" height="40" className="size-10 shrink-0" />
-      <span className="text-xl">
+      <span className={compact ? "hidden text-xl min-[400px]:inline" : "text-xl"}>
         Fata<span className="text-primary">fat</span>
       </span>
     </Link>
@@ -94,16 +94,16 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur">
       <div className="mx-auto flex h-(--header-h) max-w-6xl items-center justify-between gap-3 px-4">
-        <div className="flex items-center gap-1 sm:gap-4">
-          <Logo />
-          <div className="h-6 w-px bg-border" />
+        <div className="flex min-w-0 items-center gap-1 sm:gap-4">
+          <Logo compact />
+          <div className="hidden h-6 w-px bg-border min-[400px]:block" />
           <LocationPicker />
           {isAuthenticated && (
             <nav className="hidden items-center gap-1 md:flex"></nav>
           )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <CartButton />
           {isLoading ? (
             <div className="size-10" />

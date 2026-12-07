@@ -127,7 +127,7 @@ const RiderPanel = () => {
           {filtered.length === 0 ? (
             <EmptyState>No riders currently sit in "{STATUS_LABEL[selectedStatus]}".</EmptyState>
           ) : (
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-4">
               {filtered.map((rider) => {
                 const riderId = rider.publicId;
                 const pending = !["APPROVED", "REJECTED"].includes(rider.verificationStatus);

@@ -54,14 +54,14 @@ export function RestaurantSwitcher() {
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
+          className="flex min-w-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
         >
-          <Store className="size-4 text-muted-foreground" />
-          <span className="max-w-28 truncate sm:max-w-44">{active?.name ?? "Restaurants"}</span>
-          <ChevronsUpDown className="size-3.5 text-muted-foreground" />
+          <Store className="hidden size-4 shrink-0 text-muted-foreground sm:block" />
+          <span className="min-w-0 max-w-28 truncate sm:max-w-44">{active?.name ?? "Restaurants"}</span>
+          <ChevronsUpDown className="size-3.5 shrink-0 text-muted-foreground" />
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-64">
+      <DropdownMenuContent align="start" className="w-64 max-w-[calc(100vw-2rem)]">
         {restaurants.map((r) => (
           <DropdownMenuItem key={r.id} onClick={() => switchTo(r.id)} className="justify-between">
             <span className="truncate">

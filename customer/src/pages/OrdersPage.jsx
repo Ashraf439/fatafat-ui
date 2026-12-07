@@ -128,11 +128,11 @@ export default function OrdersPage() {
             {items.map((o) => (
               <li key={o.id}>
                 <Link to={`/orders/${o.id}`} className="block rounded-xl focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none">
-                  <Card className="flex items-center gap-4 p-4 transition-shadow hover:shadow-md">
-                    <SmartImage src={o.restaurantImageUrl} name={o.restaurantName} width={160} height={160} className="size-16 shrink-0 rounded-xl" />
+                  <Card className="flex items-center gap-3 p-4 transition-shadow hover:shadow-md sm:gap-4">
+                    <SmartImage src={o.restaurantImageUrl} name={o.restaurantName} width={160} height={160} className="hidden size-16 shrink-0 rounded-xl sm:block" />
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="truncate font-bold">{o.restaurantName}</h2>
+                        <h2 className="line-clamp-2 font-bold leading-snug">{o.restaurantName}</h2>
                         <StatusBadge status={o.status} />
                       </div>
                       <p className="font-mono text-xs font-medium text-muted-foreground">{orderRef(o)}</p>

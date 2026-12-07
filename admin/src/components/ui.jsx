@@ -4,7 +4,7 @@ import { useAuth } from "../context/AuthContext";
 /* Small Fatafat-themed building blocks for the admin pages (same tokens as the other apps). */
 
 const BUTTON = {
-  base: "inline-flex h-10 items-center justify-center gap-1.5 rounded-lg px-4 text-sm font-semibold transition-all outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50",
+  base: "inline-flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-4 text-sm font-semibold transition-all outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50",
   primary: "bg-primary text-primary-foreground hover:bg-primary/90",
   outline: "border border-input bg-card text-foreground hover:bg-muted",
   ghost: "text-foreground hover:bg-muted",
@@ -53,7 +53,7 @@ export function PageShell({ eyebrow, title, actions, children }) {
     <button
       type="button"
       onClick={() => navigate(to)}
-      className={`rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
+      className={`whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-semibold transition-colors sm:px-3 ${
         pathname === to ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground"
       }`}
     >
@@ -74,12 +74,16 @@ export function PageShell({ eyebrow, title, actions, children }) {
               <div className="text-[11px] font-medium text-muted-foreground">Admin</div>
             </div>
           </Link>
-          <nav className="ml-auto flex items-center gap-1">
+          <nav className="ml-auto flex items-center gap-0.5 sm:gap-1">
             {navItem("/admin-dashboard", "Dashboard")}
             {navItem("/profile", "Profile")}
-            <Button variant="ghost" onClick={signOut}>
+            <button
+              type="button"
+              onClick={signOut}
+              className="whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-muted sm:px-3"
+            >
               Log out
-            </Button>
+            </button>
           </nav>
         </div>
       </header>
@@ -141,8 +145,8 @@ export function EmptyState({ title = "Nothing here yet", children }) {
 export function InfoRow({ label, children }) {
   return (
     <div className="flex justify-between gap-3 border-b pb-2 text-sm last:border-b-0 last:pb-0">
-      <span className="text-muted-foreground">{label}</span>
-      <span className="break-all text-right font-medium">{children}</span>
+      <span className="shrink-0 text-muted-foreground">{label}</span>
+      <span className="min-w-0 wrap-anywhere text-right font-medium">{children}</span>
     </div>
   );
 }
@@ -153,9 +157,9 @@ export function InfoRow({ label, children }) {
  */
 export function ReviewCard({ title, badge, rows, rejectionReason, processing, onApprove, onReject }) {
   return (
-    <div className="flex flex-col rounded-2xl border bg-card p-5 shadow-sm transition-shadow hover:shadow-md">
+    <div className="flex flex-col rounded-2xl border bg-card p-4 shadow-sm sm:p-5 transition-shadow hover:shadow-md">
       <div className="mb-4 flex items-start justify-between gap-3">
-        <h2 className="text-lg font-bold leading-tight">{title}</h2>
+        <h2 className="min-w-0 break-words text-lg font-bold leading-tight">{title}</h2>
         {badge}
       </div>
 

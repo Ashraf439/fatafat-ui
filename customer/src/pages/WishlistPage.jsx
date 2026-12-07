@@ -21,9 +21,9 @@ export default function WishlistPage() {
       {wishlist.isError ? (
         <ErrorState error={wishlist.error} onRetry={() => wishlist.refetch()} />
       ) : wishlist.isPending ? (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
           {Array.from({ length: 8 }, (_, i) => (
-            <Skeleton key={i} className="aspect-square w-full rounded-xl" />
+            <Skeleton key={i} className="h-36 w-full rounded-xl sm:aspect-square sm:h-auto" />
           ))}
         </div>
       ) : items.length === 0 ? (
@@ -38,7 +38,7 @@ export default function WishlistPage() {
           }
         />
       ) : (
-                  <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
             {items.map((w) => {
               const item = {
                 id: w.menuId,

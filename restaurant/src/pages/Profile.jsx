@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
 import { useAuth } from "../context/AuthContext";
 import { getMyRestaurantProfile, updateMyRestaurantProfile, uploadRestaurantImage } from "../api/restaurant";
 import { optimizedImage } from "../lib/images";
@@ -144,7 +145,7 @@ export default function Profile() {
 
           <div className="flex items-center gap-2 text-sm">
             <Mail className="size-4 shrink-0 text-muted-foreground" />
-            <span className="font-medium">{account?.email || "—"}</span>
+            <span className="min-w-0 wrap-anywhere font-medium">{account?.email || "—"}</span>
           </div>
 
           <div className="flex items-center gap-2 text-sm">
@@ -306,7 +307,7 @@ function CoverPhoto({ imageUrl, name, canEdit, onChange }) {
           className="size-full object-cover"
         />
       ) : (
-        <div className="flex size-full flex-col items-center justify-center gap-1.5 text-center text-sm text-muted-foreground">
+        <div className={cn("flex size-full flex-col items-center justify-center gap-1.5 px-4 text-center text-sm text-muted-foreground", canEdit && "pb-12")}>
           <ImagePlus className="size-7" />
           {canEdit ? "Add a photo so customers recognise your restaurant." : "No restaurant photo yet."}
         </div>
