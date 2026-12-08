@@ -1,18 +1,55 @@
-# React + Vite
+# Fatafat — Admin app
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The internal portal where admins review and approve or reject **restaurant applications** and **rider verifications**.
 
-Currently, two official plugins are available:
+React 19 + Vite + Tailwind 4. Runs on **http://localhost:5175**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run
 
-## React Compiler
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+Other scripts: `npm run build`, `npm run preview`, `npm run lint`.
 
-Note: This will impact Vite dev & build performances.
+If the backend isn't on `http://localhost:8080`, create a `.env` with:
 
-## Expanding the Oxlint configuration
+```bash
+VITE_API_BASE_URL=https://api.example.com
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+The backend's `cors.allowed-origins` must include `http://localhost:5175`. Admin accounts are created on the backend; there is no sign-up here.
+
+## Features
+
+- **Restaurants** tab: applications filtered by onboarding status. Approve, or reject with a required reason.
+- **Riders** tab: rider applications filtered by verification status. Approve, or reject with a required reason.
+- **Profile**: the signed-in admin's details (view only).
+
+## How it works
+
+- Cookie sessions from the backend; every request sends credentials.
+- [`src/api/client.js`](./src/api/client.js) retries once after a single-flight `/api/auth/refresh` on a 401, and signs the user out if the refresh fails.
+- `/login` is only reachable when signed out; everything else requires a session.
+
+## API used
+
+| Call | Endpoint |
+| --- | --- |
+| List restaurant applications | `GET /api/admin/restaurant-applications?status=` |
+| Approve / reject restaurant | `PATCH /api/admin/restaurant-applications/{id}/approve` · `/reject` |
+| List riders | `GET /api/admin/riders?status=` |
+| Approve / reject rider | `PATCH /api/admin/riders/{id}/approve` · `/reject` |
+| Admin profile | `GET /api/admin/me/profile` |
+
+## Structure
+
+```
+src/
+  api/          client, auth, dashboard (restaurants), rider, profile
+  context/      AuthContext
+  routes/       router, ProtectedRoute / PublicOnlyRoute
+  pages/        Login, Dashboard, RiderPanel, Profile
+  components/   AuthLayout, shared UI
+```
