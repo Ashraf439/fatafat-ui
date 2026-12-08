@@ -144,10 +144,14 @@ export function Header() {
             </DropdownMenu>
           ) : (
             <>
+              {/* Phones get "Log in" (the login page links to sign up); wider screens get both. */}
               <Button variant="ghost" asChild className="hidden sm:inline-flex">
                 <Link to="/login">Log in</Link>
               </Button>
-              <Button asChild>
+              <Button asChild className="sm:hidden">
+                <Link to="/login">Log in</Link>
+              </Button>
+              <Button asChild className="hidden sm:inline-flex">
                 <Link to="/register">Sign up</Link>
               </Button>
             </>

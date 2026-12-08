@@ -79,3 +79,8 @@
     display: none;
   }
 }
+
+/* Keep Leaflet maps under sticky headers and dialogs (their panes use z-index 400+). */
+.leaflet-container {
+  z-index: 0;
+}

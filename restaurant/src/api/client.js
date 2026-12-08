@@ -37,5 +37,7 @@ export async function apiFetch(url, { method = "GET", body } = {}) {
     return null;
   }
 
-  return response.json();
+  // Some endpoints answer 200 with an empty body; don't crash on JSON parsing.
+  const text = await response.text();
+  return text ? JSON.parse(text) : null;
 }
