@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Thali } from "./Thali";
 import { Chilli, KitchenArt, Lemon, Mint, OnionRing, OrderArt, RiderArt } from "./Art";
-import { API_BASE_URL, LINKS, searchUrl } from "./config";
+import { API_BASE_URL, DEVELOPER, LINKS, searchUrl } from "./config";
 import { Logo } from "./Logo";
 import { FoodClicks } from "./FoodClicks";
 
@@ -304,6 +304,31 @@ function HowItWorks() {
   );
 }
 
+const HIRE_ME_URL = `mailto:${DEVELOPER.email}?subject=${encodeURIComponent("Saw your work on Fatafat")}`;
+const PILL = "inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors";
+
+/** Developer credit: who built Fatafat and how to reach them. */
+function BuiltBy() {
+  const external = { target: "_blank", rel: "noopener noreferrer" };
+  return (
+    <div className="flex flex-col gap-4 border-t border-cream/15 pt-6 md:flex-row md:items-center md:justify-between">
+      <div>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-turmeric">Built by</p>
+        <a href={DEVELOPER.linkedin} {...external} className="mt-1 block text-xl font-extrabold hover:text-turmeric">
+          {DEVELOPER.name}
+        </a>
+        <p className="mt-0.5 text-sm text-cream/70">{DEVELOPER.title}</p>
+      </div>
+      <nav className="flex flex-wrap gap-2" aria-label="Contact the developer">
+        <a href={HIRE_ME_URL} className={`${PILL} bg-turmeric text-tamarind hover:bg-cream`}>Hire me</a>
+        <a href={DEVELOPER.linkedin} {...external} className={`${PILL} border border-cream/30 hover:border-turmeric hover:text-turmeric`}>LinkedIn ↗</a>
+        <a href={DEVELOPER.github} {...external} className={`${PILL} border border-cream/30 hover:border-turmeric hover:text-turmeric`}>GitHub ↗</a>
+        <a href={DEVELOPER.x} {...external} className={`${PILL} border border-cream/30 hover:border-turmeric hover:text-turmeric`}>X ↗</a>
+      </nav>
+    </div>
+  );
+}
+
 function Footer() {
   return (
     <footer className="relative bg-tamarind text-cream">
@@ -323,7 +348,10 @@ function Footer() {
       <p aria-hidden className="select-none overflow-hidden text-center font-display text-[24vw] uppercase leading-[0.8] text-chilli">
         Fatafat
       </p>
-      <p className="mx-auto max-w-6xl px-5 py-6 text-sm text-cream/50 sm:px-8">© {YEAR} Fatafat</p>
+      <div className="mx-auto max-w-6xl px-5 py-6 sm:px-8">
+        <BuiltBy />
+        <p className="mt-5 text-sm text-cream/50">© {YEAR} Fatafat</p>
+      </div>
     </footer>
   );
 }

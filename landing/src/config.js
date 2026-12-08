@@ -22,3 +22,13 @@ export function searchUrl({ q, city }) {
   const qs = params.toString();
   return `${CUSTOMER_URL}/${qs ? `?${qs}` : ""}`;
 }
+
+/** Who built Fatafat: shown in the footer so visitors can get in touch. */
+export const DEVELOPER = {
+  name: "Shaik Ashraf",
+  title: "Software engineer · Full-stack and AI/ML",
+  email: "shaikashraf2219@gmail.com",
+  linkedin: "https://www.linkedin.com/in/shaik-ashraf-09667528b/",
+  github: "https://github.com/Ashraf439",
+  x: "https://x.com/shaikashraf22",
+};

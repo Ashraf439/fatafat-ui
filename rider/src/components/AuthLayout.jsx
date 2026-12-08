@@ -1,3 +1,5 @@
+import { BuiltBy } from "./BuiltBy";
+
 /** Full-height mobile layout for the signed-out screens. */
 export function AuthLayout({ title, subtitle, children, footer }) {
   return (
@@ -12,6 +14,7 @@ export function AuthLayout({ title, subtitle, children, footer }) {
       </div>
       <div className="-mt-6 flex-1 rounded-t-3xl bg-background px-6 pt-6 pb-8">{children}</div>
       {footer && <div className="px-6 pb-8 text-center text-sm text-muted-foreground">{footer}</div>}
+      <BuiltBy className="pb-6" />
     </div>
   );
 }

@@ -1,3 +1,5 @@
+import { BuiltBy } from "./BuiltBy";
+
 /**
  * Signed-out screen shell, matching the rider app's login: red brand band with
  * the title, then a rounded sheet for the form. Full-bleed on phones, a centered
@@ -26,6 +28,7 @@ export function AuthLayout({ title, subtitle, children, footer, wide = false }) 
           <div className="bg-background px-6 pb-8 text-center text-sm text-muted-foreground sm:bg-card">{footer}</div>
         )}
       </div>
+      <BuiltBy className="py-5 sm:pb-0" />
     </div>
   );
 }
